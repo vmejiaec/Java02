@@ -7,11 +7,11 @@ Curso de Java 02
 ### Crear el repositorio en Github
 
 - - git config --global user.name "vmejiaec"
-- - git config --global mail "vmejiaec@gmail.com"
+- - git config --global user.email "vmejiaec@gmail.com"
 
 ### Generar la clave ssh
 
-- ssh-keygen -t ed25519 -C "vmejiaec@gmail.com"       nota: sirve para autenticar con el mail
+- ssh-keygen -t ed25519 -C "vmejiaec@gmail.com"
 
 - Mostrar la clave pública
 - cat ~/.ssh/id_ed25519.pub
@@ -33,18 +33,18 @@ Curso de Java 02
 
 - Crear el archivo HolaMundo.java
 - Código: 
-  public class HolaMundo(
-    public static void main(String[] args{
+  public class HolaMundo{
+    public static void main(String[] args){
       System.out.println("Hola mundo!");
     }
-  )
+  }
 - Compilar con: javac HolaMundo.java
 - Ejecutar con: java HolaMundo
 
 ## Prueba de Maven
 
 - Crear el proyecto quick start de maven
-- mvn archetype:generate -DgroupId=vic -DartifactId=txtFarmacia -DarchetypeArtifactId=maven-archetype-quickstart -DinteractiveMode=false
+- mvn archetype:generate -DgroupId=vic -DartifactId=txtFarmacia -DarchetypeArtifactId=maven-archetype-quickstart -DinteractiveMode=false -DarchetypeVersion=1.5
 
 - Compilar el proyecto
 - mvn compile
@@ -59,7 +59,7 @@ Curso de Java 02
 - Para probar el test crear un método
 - Editar App.java
 
-public class App.java
+public class App
 {
     public static void main( String[] args )
     {
@@ -97,7 +97,28 @@ public class App.java
 
 - ejecutar las pruebas
 - mvn test | grep -E "AssertionFail"
-  
+
+# Docker
+## Crear la imagen
+- Crear acrchivo Dockerfile
+    FROM eclipse-temurin:17-jre
+    WORKDIR /app
+    COPY target/txtFarmacia-1.0.jar app.jar
+    CMD ["java","-cp","app.jar","vic.App"]
+
+- Crear la imagen
+    docker build -t txtfarmacia .
+- Ejecutar imagen
+    docker run txtfarmacia
+- Publicar la imagen
+    docker login
+    docker tag txtfarmacia vmejiaec/txtfarmacia:1.0
+    docker push vmejiaec/txtfarmacia:1.0
+
+- Descargar desde otra máquina y ejecutar
+    docker pull vmejiaec/txtfarmacia:1.0
+    docker run txtfarmacia
+
 # Nemotécnicos de la práctica
 ## Comando	Recordatorio
 
@@ -109,3 +130,35 @@ mvn compile	Compilar
 mvn test	Probar
 mvn package	Empaquetar
 mvn clean	Limpiar
+
+# Nemotécnicos:
+
+Parámetro	Recordatorio
+archetype:generate	Generar desde una plantilla
+-D	Define
+groupId	Grupo
+artifactId	Artefacto
+archetypeArtifactId	Artefacto de la plantilla
+archetypeVersion	Versión de la plantilla
+interactiveMode=false	No preguntar
+java -cp	Class Path
+SNAPSHOT	Versión en desarrollo
+
+Para recordar el comando de generación: GAA — Grupo, Artefacto, Arquetipo.
+
+assertEquals(mensaje, esperado, real);
+
+# Nemotécnicos del Dockerfile
+
+Instrucción	Pregunta
+FROM	¿De dónde parto?
+WORKDIR	¿Dónde trabajo?
+COPY	¿Qué necesito copiar?
+CMD	¿Qué ejecuto?
+
+Nemotécnicos de publicación
+LTP — Login, Tag, Push.
+
+# Arquitectura
+
+![Arquitectura](./img/Arquitectura.svg)

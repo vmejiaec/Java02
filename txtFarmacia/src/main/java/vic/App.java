@@ -13,9 +13,9 @@ public class App
 
     public int Cuadrado(int x){
         
-        if (x==6) {
-            return 25;
-        }
+        //if (x==6) {
+        //    return 25;
+        //}
 
         return x * x;
     }
