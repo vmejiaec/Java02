@@ -1,2 +1,111 @@
 # Java02
 Curso de Java 02
+# Intro
+
+## Repositorio git
+
+### Crear el repositorio en Github
+
+- - git config --global user.name "vmejiaec"
+- - git config --global mail "vmejiaec@gmail.com"
+
+### Generar la clave ssh
+
+- ssh-keygen -t ed25519 -C "vmejiaec@gmail.com"       nota: sirve para autenticar con el mail
+
+- Mostrar la clave pública
+- cat ~/.ssh/id_ed25519.pub
+- Configurar github para trabajar con la clave ssh, en Settings/SSH and GPG Keys copiar la clave pública
+- Probar que la clave funciona
+- ssh -T git@github.com
+
+## Acceder al repositorio
+- git clone git@github.com:vmejiaec/Java02.git
+
+- Prueba de que se puede hacer commit y push
+- Modificar README.MD 
+- git status
+- git add .
+- git commit -m "Prueba de repositorio"
+- git push
+
+## Prueba de Java
+
+- Crear el archivo HolaMundo.java
+- Código: 
+  public class HolaMundo(
+    public static void main(String[] args{
+      System.out.println("Hola mundo!");
+    }
+  )
+- Compilar con: javac HolaMundo.java
+- Ejecutar con: java HolaMundo
+
+## Prueba de Maven
+
+- Crear el proyecto quick start de maven
+- mvn archetype:generate -DgroupId=vic -DartifactId=txtFarmacia -DarchetypeArtifactId=maven-archetype-quickstart -DinteractiveMode=false
+
+- Compilar el proyecto
+- mvn compile
+- Generar el archivo .jar
+- mvn package
+- Verificar que está generado el .jar
+- ls -la target/
+
+- Probar a ejecutar el .jar
+- java -cp target/txtFarmacia-1.0-SNAPSHOT.jar vic.App
+
+- Para probar el test crear un método
+- Editar App.java
+
+public class App.java
+{
+    public static void main( String[] args )
+    {
+        System.out.println( "Hello World!" );
+    }
+
+    public int Cuadrado(int x){
+        
+        if (x==6) {
+            return 25;
+        }
+
+        return x * x;
+    }
+}
+
+- Editar AppTest.java
+    public void testCuadrado_Caso1(){
+        App app = new App();
+        // Caso 1:  cuadrado 2 = 4
+        int caso1Valor = 2;
+        int caso1ResEsp = 4;
+        int caso1Res = app.Cuadrado(caso1Valor);
+        assertEquals("El cuadrado de 2 es 4",caso1ResEsp, caso1Res);
+    }
+
+    public void testCuadrado_Caso2(){
+        App app = new App();
+        // Caso 2:  cuadrado 6 = 36
+        int caso2Valor = 6;
+        int caso2ResEsp = 36;
+        int caso2Res = app.Cuadrado(caso2Valor);
+        assertEquals("El cuadrado de 6 es 36",caso2ResEsp,caso2Res);
+    }
+
+- ejecutar las pruebas
+- mvn test | grep -E "AssertionFail"
+  
+# Nemotécnicos de la práctica
+## Comando	Recordatorio
+
+ssh-keygen	Key Generator
+ssh -T	Conexión sin terminal interactiva
+javac	Java Compiler
+java -cp	Class Path
+mvn compile	Compilar
+mvn test	Probar
+mvn package	Empaquetar
+mvn clean	Limpiar
