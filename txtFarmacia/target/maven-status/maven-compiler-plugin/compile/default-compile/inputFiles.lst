@@ -1,1 +1,6 @@
 /home/victor/Proyectos/Java02/txtFarmacia/src/main/java/vic/App.java
+/home/victor/Proyectos/Java02/txtFarmacia/src/main/java/vic/application/MedicamentoService.java
+/home/victor/Proyectos/Java02/txtFarmacia/src/main/java/vic/domain/Medicamento.java
+/home/victor/Proyectos/Java02/txtFarmacia/src/main/java/vic/domain/MedicamentoRepository.java
+/home/victor/Proyectos/Java02/txtFarmacia/src/main/java/vic/infraestructure/MedicamentoJsonRepository.java
+/home/victor/Proyectos/Java02/txtFarmacia/src/main/java/vic/presentation/MedicamentoConsole.java

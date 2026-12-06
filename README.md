@@ -32,19 +32,27 @@ Curso de Java 02
 ## Prueba de Java
 
 - Crear el archivo HolaMundo.java
-- Código: 
+```JAVA
   public class HolaMundo{
     public static void main(String[] args){
       System.out.println("Hola mundo!");
     }
   }
+```
 - Compilar con: javac HolaMundo.java
 - Ejecutar con: java HolaMundo
 
 ## Prueba de Maven
 
 - Crear el proyecto quick start de maven
-- mvn archetype:generate -DgroupId=vic -DartifactId=txtFarmacia -DarchetypeArtifactId=maven-archetype-quickstart -DinteractiveMode=false -DarchetypeVersion=1.5
+```
+mvn archetype:generate 
+    -DgroupId=vic 
+    -DartifactId=txtFarmacia 
+    -DarchetypeArtifactId=maven-archetype-quickstart 
+    -DinteractiveMode=false 
+    -DarchetypeVersion=1.5
+```
 
 - Compilar el proyecto
 - mvn compile
@@ -59,6 +67,7 @@ Curso de Java 02
 - Para probar el test crear un método
 - Editar App.java
 
+```JAVA
 public class App
 {
     public static void main( String[] args )
@@ -75,8 +84,10 @@ public class App
         return x * x;
     }
 }
+```
 
 - Editar AppTest.java
+```JAVA
     public void testCuadrado_Caso1(){
         App app = new App();
         // Caso 1:  cuadrado 2 = 4
@@ -94,6 +105,7 @@ public class App
         int caso2Res = app.Cuadrado(caso2Valor);
         assertEquals("El cuadrado de 6 es 36",caso2ResEsp,caso2Res);
     }
+```
 
 - ejecutar las pruebas
 - mvn test | grep -E "AssertionFail"
@@ -101,10 +113,12 @@ public class App
 # Docker
 ## Crear la imagen
 - Crear acrchivo Dockerfile
+```
     FROM eclipse-temurin:17-jre
     WORKDIR /app
     COPY target/txtFarmacia-1.0.jar app.jar
     CMD ["java","-cp","app.jar","vic.App"]
+```
 
 - Crear la imagen
     docker build -t txtfarmacia .
@@ -161,10 +175,17 @@ LTP — Login, Tag, Push.
 
 # Arquitectura
 
+Nemotécnico de las capas: DAIP.
+- Dominio: ¿Qué es?
+- Aplicación: ¿Qué hace?
+- Infraestructura: ¿Cómo accede a los recursos externos?
+- Presentación: ¿Cómo interactúa con el usuario?
+
 ![Arquitectura](./img/Arquitectura.svg)
 
 # Directorios
 
+```TXT
 txtFarmacia/
 ├── pom.xml
 ├── Dockerfile
@@ -185,3 +206,42 @@ txtFarmacia/
     │           │   └── MedicamentoConsole.java
     │           └── App.java
     └── test/
+```
+
+# Responsabilidad de cada clase
+Clase	Responsabilidad
+Medicamento	Representar un medicamento.
+MedicamentoRepository	Interfaz que define las operaciones de acceso a datos.
+MedicamentoService	Gestionar las operaciones de la aplicación.
+MedicamentoJsonRepository	Leer y escribir el archivo JSON.
+MedicamentoConsole	Mostrar información y solicitar datos al usuario.
+App	Crear los objetos, conectarlos e iniciar la aplicación.
+
+# Medicamento Service
+
+![MedicamentoService](./img/MedicamentoService.svg)
+
+# Medicamentos json 
+
+```JSON
+[
+    {
+        "codigo":"ACE-001",
+        "nombre":"Acetaminofen",
+        "unidad":"UND",
+        "stock":3,
+        "precio_unitario":0.95,
+        "laboratorio":"Bayer",
+        "fecha_vencimiento":"2027-07-25"
+    },
+    {
+        "codigo":"ACE-002",
+        "nombre":"Paracetamol",
+        "unidad":"UND",
+        "stock":12,
+        "precio_unitario":0.53,
+        "laboratorio":"Bayer",
+        "fecha_vencimiento":"2028-03-16"
+    }
+]
+```
