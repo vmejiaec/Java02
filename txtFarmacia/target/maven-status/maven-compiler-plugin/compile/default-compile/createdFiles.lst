@@ -1,6 +1,6 @@
-MedicamentoService.class
-MedicamentoRepository.class
+vic/domain/MedicamentoRepository.class
 vic/App.class
-MedicamentoConsole.class
-Medicamento.class
-MedicamentoJsonRepository.class
+vic/presentation/MedicamentoConsole.class
+vic/application/MedicamentoService.class
+vic/infrastructure/MedicamentoJsonRepository.class
+vic/domain/Medicamento.class

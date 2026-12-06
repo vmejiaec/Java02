@@ -245,3 +245,17 @@ App	Crear los objetos, conectarlos e iniciar la aplicación.
     }
 ]
 ```
+
+# Modificar pom.xml
+
+    <dependency>
+      <groupId>com.google.code.gson</groupId>
+      <artifactId>gson</artifactId>
+      <version>2.13.2</version>
+  </dependency>
+
+  <properties>
+     <maven.compiler.release>17</maven.compiler.release>
+  </properties>
+
+# Uso de record para el dominio

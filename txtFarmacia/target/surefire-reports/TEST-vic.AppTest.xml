@@ -3,7 +3,7 @@
   <properties>
     <property name="java.specification.version" value="17"/>
     <property name="sun.jnu.encoding" value="UTF-8"/>
-    <property name="java.class.path" value="/home/victor/Proyectos/Java02/txtFarmacia/target/test-classes:/home/victor/Proyectos/Java02/txtFarmacia/target/classes:/home/victor/.m2/repository/junit/junit/3.8.1/junit-3.8.1.jar:"/>
+    <property name="java.class.path" value="/home/victor/Proyectos/Java02/txtFarmacia/target/test-classes:/home/victor/Proyectos/Java02/txtFarmacia/target/classes:/home/victor/.m2/repository/junit/junit/3.8.1/junit-3.8.1.jar:/home/victor/.m2/repository/com/google/code/gson/gson/2.13.2/gson-2.13.2.jar:/home/victor/.m2/repository/com/google/errorprone/error_prone_annotations/2.41.0/error_prone_annotations-2.41.0.jar:"/>
     <property name="java.vm.vendor" value="Eclipse Adoptium"/>
     <property name="sun.arch.data.model" value="64"/>
     <property name="java.vendor.url" value="https://adoptium.net/"/>
@@ -12,9 +12,9 @@
     <property name="sun.java.launcher" value="SUN_STANDARD"/>
     <property name="user.country" value="ES"/>
     <property name="sun.boot.library.path" value="/home/victor/.sdkman/candidates/java/17.0.20-tem/lib"/>
-    <property name="sun.java.command" value="/home/victor/Proyectos/Java02/txtFarmacia/target/surefire/surefirebooter-20261206151035924_3.jar /home/victor/Proyectos/Java02/txtFarmacia/target/surefire 2026-12-06T15-10-35_891-jvmRun1 surefire-20261206151035924_1tmp surefire_0-20261206151035924_2tmp"/>
+    <property name="sun.java.command" value="/home/victor/Proyectos/Java02/txtFarmacia/target/surefire/surefirebooter-20261206173237778_3.jar /home/victor/Proyectos/Java02/txtFarmacia/target/surefire 2026-12-06T17-32-37_749-jvmRun1 surefire-20261206173237778_1tmp surefire_0-20261206173237778_2tmp"/>
     <property name="jdk.debug" value="release"/>
-    <property name="surefire.test.class.path" value="/home/victor/Proyectos/Java02/txtFarmacia/target/test-classes:/home/victor/Proyectos/Java02/txtFarmacia/target/classes:/home/victor/.m2/repository/junit/junit/3.8.1/junit-3.8.1.jar:"/>
+    <property name="surefire.test.class.path" value="/home/victor/Proyectos/Java02/txtFarmacia/target/test-classes:/home/victor/Proyectos/Java02/txtFarmacia/target/classes:/home/victor/.m2/repository/junit/junit/3.8.1/junit-3.8.1.jar:/home/victor/.m2/repository/com/google/code/gson/gson/2.13.2/gson-2.13.2.jar:/home/victor/.m2/repository/com/google/errorprone/error_prone_annotations/2.41.0/error_prone_annotations-2.41.0.jar:"/>
     <property name="sun.cpu.endian" value="little"/>
     <property name="user.home" value="/home/victor"/>
     <property name="user.language" value="es"/>
@@ -27,7 +27,7 @@
     <property name="line.separator" value="&#10;"/>
     <property name="java.specification.name" value="Java Platform API Specification"/>
     <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
-    <property name="surefire.real.class.path" value="/home/victor/Proyectos/Java02/txtFarmacia/target/surefire/surefirebooter-20261206151035924_3.jar"/>
+    <property name="surefire.real.class.path" value="/home/victor/Proyectos/Java02/txtFarmacia/target/surefire/surefirebooter-20261206173237778_3.jar"/>
     <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
     <property name="java.runtime.version" value="17.0.20+8"/>
     <property name="user.name" value="victor"/>
