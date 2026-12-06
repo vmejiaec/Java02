@@ -162,3 +162,26 @@ LTP — Login, Tag, Push.
 # Arquitectura
 
 ![Arquitectura](./img/Arquitectura.svg)
+
+# Directorios
+
+txtFarmacia/
+├── pom.xml
+├── Dockerfile
+├── data/
+│   └── medicamentos.json
+└── src/
+    ├── main/
+    │   └── java/
+    │       └── vic/
+    │           ├── domain/
+    │           │   ├── Medicamento.java
+    │           │   └── MedicamentoRepository.java
+    │           ├── application/
+    │           │   └── MedicamentoService.java
+    │           ├── infrastructure/
+    │           │   └── MedicamentoJsonRepository.java
+    │           ├── presentation/
+    │           │   └── MedicamentoConsole.java
+    │           └── App.java
+    └── test/
