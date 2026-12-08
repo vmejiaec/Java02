@@ -246,16 +246,42 @@ App	Crear los objetos, conectarlos e iniciar la aplicación.
 ]
 ```
 
-# Modificar pom.xml
+# Modificar pom.xml para leer JSON
 
-    <dependency>
+```
+  <dependencies>
+  ...
+  <dependency>
       <groupId>com.google.code.gson</groupId>
       <artifactId>gson</artifactId>
       <version>2.13.2</version>
   </dependency>
 
+  ...
+  
   <properties>
      <maven.compiler.release>17</maven.compiler.release>
   </properties>
+  ...
+  
+  <build>
+    <plugins>
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-shade-plugin</artifactId>
+            <version>3.6.0</version>
+            <executions>
+                <execution>
+                    <phase>package</phase>
+                    <goals>
+                        <goal>shade</goal>
+                    </goals>
+                </execution>
+            </executions>
+        </plugin>
+    </plugins>
+  </build>
+  
+```
 
 # Uso de record para el dominio

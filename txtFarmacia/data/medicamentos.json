@@ -2,19 +2,19 @@
     {
         "codigo":"ACE-001",
         "nombre":"Acetaminofen",
-        "unidad":"UND",
-        "stock":3,
-        "precio_unitario":0.95,
         "laboratorio":"Bayer",
+        "stock":3,
+        "unidad":"UND",
+        "precio_unitario":0.95,
         "fecha_vencimiento":"2027-07-25"
     },
     {
         "codigo":"ACE-002",
         "nombre":"Paracetamol",
-        "unidad":"UND",
-        "stock":12,
-        "precio_unitario":0.53,
         "laboratorio":"Bayer",
+        "stock":12,
+        "unidad":"UND",
+        "precio_unitario":0.53,
         "fecha_vencimiento":"2028-03-16"
     }
 ]
