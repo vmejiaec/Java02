@@ -332,4 +332,6 @@ App	Crear los objetos, conectarlos e iniciar la aplicación.
   
 ```
 
-# Uso de record para el dominio
+# Organización por capas de Medicamentos
+
+![MedicamentoCapas](./img/MedicamentosCapas.png)
