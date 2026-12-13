@@ -251,39 +251,84 @@ App	Crear los objetos, conectarlos e iniciar la aplicación.
 
 # Modificar pom.xml para leer JSON
 
-```
+
+  ## PRINCIPALES COMANDOS MAVEN
+  
+  mvn clean
+  - Eliminar los archivos generados en target.
+  
+  mvn compile
+  - Compilar el código fuente.
+  
+  mvn exec:java
+  - Ejecutar la aplicación compilada.
+
+  mvn exec:java -Dexec.args="Juan 25 Quito"
+  - Ejecutar pasando parámetros: 
+  
+  mvn test
+  - Compilar y ejecutar las pruebas unitarias.
+  
+  mvn package
+  - Compilar, ejecutar las pruebas y generar el JAR.
+  
+  mvn clean compile exec:java
+  - Limpiar, compilar y ejecutar la aplicación.
+  
+  mvn clean test
+  - Limpiar, compilar y ejecutar las pruebas unitarias.
+
+```XML
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+
+  <!-- Identificación del proyecto -->
+  <groupId>vic</groupId>
+  <artifactId>farmacia</artifactId>
+  <version>1.0-SNAPSHOT</version>
+
+  <properties>
+    <maven.compiler.release>17</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <exec.mainClass>vic.App</exec.mainClass>
+  </properties>
+
+  <!-- Bibliotecas externas que necesita el proyecto -->
   <dependencies>
-  ...
-  <dependency>
+    <!-- Gson: convertir objetos Java a JSON y viceversa -->
+    <dependency>
       <groupId>com.google.code.gson</groupId>
       <artifactId>gson</artifactId>
-      <version>2.13.2</version>
-  </dependency>
+      <version>2.15.0</version>
+    </dependency>
 
-  ...
-  
-  <properties>
-     <maven.compiler.release>17</maven.compiler.release>
-  </properties>
-  ...
-  
+    <!-- JUnit 5: creación de pruebas unitarias -->
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <version>5.11.0</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
   <build>
     <plugins>
-        <plugin>
-            <groupId>org.apache.maven.plugins</groupId>
-            <artifactId>maven-shade-plugin</artifactId>
-            <version>3.6.0</version>
-            <executions>
-                <execution>
-                    <phase>package</phase>
-                    <goals>
-                        <goal>shade</goal>
-                    </goals>
-                </execution>
-            </executions>
-        </plugin>
+      <!-- Plugin encargado de compilar el código Java -->
+      <plugin>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.13.0</version>
+      </plugin>
+      <!-- Plugin encargado de ejecutar las pruebas unitarias -->
+      <plugin>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.3.0</version>
+      </plugin>
     </plugins>
   </build>
+
+</project>
   
 ```
 
