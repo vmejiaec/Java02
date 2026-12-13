@@ -1,6 +1,0 @@
-vic/domain/MedicamentoRepository.class
-vic/App.class
-vic/presentation/MedicamentoConsole.class
-vic/application/MedicamentoService.class
-vic/infrastructure/MedicamentoJsonRepository.class
-vic/domain/Medicamento.class
