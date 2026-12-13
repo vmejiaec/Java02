@@ -1,0 +1,26 @@
+[
+    {
+        "codigo": "A001",
+        "nombre": "Paracetamol",
+        "laboratorio": "BAYER",
+        "fechaVencimiento": "2027-06-15",
+        "stock": 120,
+        "precioUnitario": 0.25
+    },
+    {
+        "codigo": "CD01",
+        "nombre": "Acetaminofen",
+        "laboratorio": "MK",
+        "fechaVencimiento": "2027-09-20",
+        "stock": 85,
+        "precioUnitario": 0.35
+    },
+    {
+        "codigo": "GF23",
+        "nombre": "Ibuprofeno",
+        "laboratorio": "GENFAR",
+        "fechaVencimiento": "2028-03-10",
+        "stock": 200,
+        "precioUnitario": 0.50
+    }
+]

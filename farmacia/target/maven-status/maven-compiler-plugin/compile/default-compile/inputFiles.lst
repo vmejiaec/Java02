@@ -1,0 +1,9 @@
+/home/victor/Proyectos/test/farmacia/src/main/java/vic/App.java
+/home/victor/Proyectos/test/farmacia/src/main/java/vic/aplicacion/MedicamentoServicio.java
+/home/victor/Proyectos/test/farmacia/src/main/java/vic/dominio/Configuracion.java
+/home/victor/Proyectos/test/farmacia/src/main/java/vic/dominio/Medicamento.java
+/home/victor/Proyectos/test/farmacia/src/main/java/vic/infraestructura/MedicamentoRepositorio.java
+/home/victor/Proyectos/test/farmacia/src/main/java/vic/infraestructura/MedicamentoRepositorioFabrica.java
+/home/victor/Proyectos/test/farmacia/src/main/java/vic/infraestructura/MedicamentoRepositorioJSON.java
+/home/victor/Proyectos/test/farmacia/src/main/java/vic/infraestructura/MedicamentoRepositorioTXT.java
+/home/victor/Proyectos/test/farmacia/src/main/java/vic/presentacion/MedicamentoConsola.java
