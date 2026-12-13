@@ -1,9 +1,0 @@
-vic/dominio/Configuracion.class
-vic/presentacion/MedicamentoConsola.class
-vic/infraestructura/MedicamentoRepositorioTXT.class
-vic/infraestructura/MedicamentoRepositorioJSON.class
-vic/infraestructura/MedicamentoRepositorio.class
-vic/dominio/Medicamento.class
-vic/aplicacion/MedicamentoServicio.class
-vic/App.class
-vic/infraestructura/MedicamentoRepositorioFabrica.class
