@@ -262,6 +262,9 @@ App	Crear los objetos, conectarlos e iniciar la aplicación.
   
   mvn exec:java
   - Ejecutar la aplicación compilada.
+
+  mvn exec:java -Dexec.args="Juan 25 Quito"
+  - Ejecutar pasando parámetros: 
   
   mvn test
   - Compilar y ejecutar las pruebas unitarias.
