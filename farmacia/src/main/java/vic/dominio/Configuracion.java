@@ -1,32 +1,35 @@
 package vic.dominio;
 
-import com.google.gson.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import com.google.gson.*;
 
 public class Configuracion{
-
-   private static final String ARCHIVOCONFIGURACION = "configuracion.json";
-
-   private String fuenteTipo;
-   private String fuenteNombre;
-
-   public Configuracion(){
-     try{
-        String contenido = Files.readString(Path.of(ARCHIVOCONFIGURACION));
-        JsonArray datos = JsonParser.parseString(contenido).getAsJsonArray();
-        JsonObject fila = datos.get(0).getAsJsonObject();
-
-        this.fuenteTipo = fila.get("FuenteTipo").getAsString();
-        this.fuenteNombre = fila.get("FuenteNombre").getAsString();
-     }
-     catch(Exception e){
-        String mensaje = "Error al leer el archivo JSON : " + e.getMessage();
-        throw new RuntimeException(mensaje, e);
-     }
-   }
-
-   // Mètodos getters y setters
-   public String getFuenteTipo (){return fuenteTipo;}
-   public String getFuenteNombre (){return fuenteNombre;}
+  // Constantes
+  private static String ARCHIVOCONFIG = "config.json";
+  // Atributos
+  private String nombreArchivo;
+  private String tipoArchivo;
+  private String tipoSalida;
+  private String plantillaHTML;
+  // Constructor
+  public Configuracion (){
+    try {
+      String contenido = Files.readString(Path.of(ARCHIVOCONFIG));
+      JsonElement elemento = JsonParser.parseString(contenido);
+      JsonObject fila = elemento.getAsJsonObject();
+      this.nombreArchivo = fila.get("nombreArchivo").getAsString();
+      this.tipoArchivo = fila.get("tipoArchivo").getAsString();
+      this.tipoSalida = fila.get("tipoSalida").getAsString();
+      this.plantillaHTML = fila.get("plantillaHTML").getAsString();
+    } catch(Exception e){
+      String mensaje = "Error al leer el archivo de configuracion";
+      throw new RuntimeException(mensaje, e);
+    }
+  }
+  // Mètodos
+  public String getNombreArchivo(){return nombreArchivo;}
+  public String getTipoArchivo(){return tipoArchivo;}
+  public String getTipoSalida(){return tipoSalida;}
+  public String getPlantillaHTML(){return plantillaHTML;}
 }
