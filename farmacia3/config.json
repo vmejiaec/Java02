@@ -1,0 +1,9 @@
+{  
+  "tipoEntrada" : "DB",
+  "tipoSalida" : "Ventana",
+  "nombreArchivo": "datos/datosMedicinas.txt",
+  "plantillaHTML" : "formatos/pantillaHTML.txt",
+  "DB_Database" : "jdbc:mysql://localhost:3308/farmaciadb",
+  "DB_User" : "admin",
+  "DB_Password" : "admin"
+}
