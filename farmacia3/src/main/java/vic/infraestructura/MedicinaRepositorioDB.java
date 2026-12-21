@@ -13,6 +13,7 @@ public class MedicinaRepositorioDB implements MedicinaRepositorio{
   private String DB_Password;
   
   private String sqlConsulta = "select codigo,nombre,laboratorio, precio, stock, fecha_vencimiento from medicina;";
+  private String sqlGrabar = "insert into values (?, ?, ?, ?,?,?)";
   // Constructores
   public MedicinaRepositorioDB (String DB_Database, String DB_User, String DB_Password){
      this.DB_Database = DB_Database;
@@ -44,5 +45,19 @@ public class MedicinaRepositorioDB implements MedicinaRepositorio{
        throw new RuntimeException(mensaje, e);
      }
      return lista;
+  }
+ // Método para grabar una nueva medicina
+  public void guardar(Medicina medicina){
+     try {
+        Connection conn = DriverManager.getConnection(DB_Database, DB_User, DB_Password);
+        PreparedStatement pstm = conn.prepareStatement(sqlGrabar);
+        pstm.setString(1,medicina.getCodigo());
+        
+        pstm.executeQuery();
+
+     } catch (Exception e) {
+       String mensaje = "Error al grabar una medicina en la base de datos";
+       throw new RuntimeException(mensaje, e);
+     }
   }
 }
