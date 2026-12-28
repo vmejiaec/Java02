@@ -18,6 +18,7 @@ public class MedicinaFormulario{
   private JTextField txtStock ;
   private JTextField txtLaboratorio ;
   private JTextField txtFechaVencimiento ;
+  private JButton btnGrabar ;
   // Constructores
   public MedicinaFormulario (){
      // Crear el par etiqueta-campo para cada atributo
@@ -37,7 +38,7 @@ public class MedicinaFormulario{
      this.txtFechaVencimiento = new JTextField(12);
 
      // Crear los botones del formulario
-     JButton btnGrabar = new JButton("Grabar");
+     this.btnGrabar = new JButton("Grabar");
      JButton btnBorrar = new JButton("Borrar");
 
      // Crear y configurar el panel del formulario
@@ -65,9 +66,10 @@ public class MedicinaFormulario{
      panel.add(btnGrabar);
      panel.add(btnBorrar);
   }
-  // Métodos
-  public JPanel getPanel(){return panel;}
-
+  // Métodos getters
+  public JPanel getPanel(){return this.panel;}
+  public JButton getBotonGrabar(){return this.btnGrabar;}
+  // Mètodo para cargar datos de una medicina en los campos del formulario
   public void cargarDatos(Medicina medicina){
      this.txtId.setText(medicina.getId());
      this.txtNombre.setText(medicina.getNombre());
@@ -75,7 +77,18 @@ public class MedicinaFormulario{
      this.txtStock.setText(String.valueOf(medicina.getStock())) ;
      this.txtLaboratorio.setText(medicina.getLaboratorio()) ;
      this.txtFechaVencimiento.setText(String.valueOf(medicina.getFechaVencimiento())) ;
-
+  }
+  // Método para leerDatos de los campos del formulario
+  public Medicina leerDatos(){
+     Medicina medicina = new Medicina (
+        this.txtId.getText(),
+        this.txtNombre.getText(),
+        this.txtPrecio.getText(),
+        this.txtStock.getText(),
+        this.txtFechaVencimiento.getText(),
+        this.txtLaboratorio.getText()
+     );
+     return medicina;
   }
 }
 

@@ -30,12 +30,12 @@ public class MedicinaRepositorioTXT implements MedicinaRepositorio{
         String fechaVencimiento = campos[5];
 
         Medicina medicina = new Medicina(
-          laboratorio,
           id,
           nombre,
           precio,
           stock,
-          fechaVencimiento
+          fechaVencimiento,
+          laboratorio
         );
         lista.add(medicina);
      }
@@ -45,5 +45,11 @@ public class MedicinaRepositorioTXT implements MedicinaRepositorio{
      String mensaje = "Error al leer archivo TXT : " + e.getMessage();
      throw new RuntimeException(mensaje, e);
    }
+  }
+
+  @Override
+  public boolean grabar(Medicina medicina){
+    //TODO: Falta programar la grabación de una medicina en el archivo TXT
+    return true;
   }
 }

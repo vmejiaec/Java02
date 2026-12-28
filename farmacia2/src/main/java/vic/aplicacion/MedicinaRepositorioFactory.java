@@ -17,7 +17,7 @@ public class MedicinaRepositorioFactory{
            }
          case "DB" -> {
               return new MedicinaRepositorioDB(config);
-         }
+           }
          default -> {
            throw new RuntimeException("El tipo de archivo no está contemplado");
          }

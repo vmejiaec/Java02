@@ -1,9 +1,9 @@
 {  
   "tipoEntrada" : "DB",
-  "tipoSalida" : "Consola",
+  "tipoSalida" : "Ventana",
   "nombreArchivo": "datos/datosMedicinas.txt",
   "plantillaHTML" : "formatos/pantillaHTML.txt",
-  "DBUrl" : "jdbc:mysql://localhost:3306/farmaciabd",
+  "DBUrl" : "jdbc:mysql://localhost:3308/farmaciadb",
   "DBUser" : "admin",
   "DBPassword" : "admin"
 }

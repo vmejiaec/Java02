@@ -5,4 +5,5 @@ import java.util.List;
 
 public interface MedicinaRepositorio {
    public List<Medicina> getAll();
+   public boolean grabar(Medicina medicina);
 }

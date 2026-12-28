@@ -5,20 +5,20 @@ import java.time.LocalDate;
 
 public class Medicina {
    // Atributos
-   private String laboratorio;
    private String id;
    private String nombre;
    private BigDecimal precio;
    private int stock;
    private LocalDate fechaVencimiento;
+   private String laboratorio;
    // Constructores
    public Medicina(
-    String laboratorio,
     String id,
     String nombre,
     String precio,
     String stock,
-    String fechaVencimiento)
+    String fechaVencimiento,
+    String laboratorio)
    {
     this.laboratorio = laboratorio;
     this.id = id;

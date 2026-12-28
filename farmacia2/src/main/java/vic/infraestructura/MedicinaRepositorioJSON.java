@@ -35,20 +35,26 @@ public class MedicinaRepositorioJSON implements MedicinaRepositorio{
         String fechaVencimiento = campos.get("fechavencimiento").getAsString();
 
         Medicina medicina = new Medicina(
-          laboratorio,
           id,
           nombre,
           precio,
           stock,
-          fechaVencimiento
+          fechaVencimiento,
+          laboratorio
         );
         lista.add(medicina);
      }
      return lista;
    }
    catch(Exception e){
-     String mensaje = "Error al leer archivo TXT : " + e.getMessage();
+     String mensaje = "Error al leer archivo JSON : " + e.getMessage();
      throw new RuntimeException(mensaje, e);
    }
+  }
+
+  @Override
+  public boolean grabar(Medicina medicina){
+    //TODO: Falta programar la grabación de una medicina en el archivo JSON
+    return true;
   }
 }

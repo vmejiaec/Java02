@@ -42,16 +42,34 @@ public class MedicinaTabla{
        this.tabla = new JTable(modelo);
        panel = new JScrollPane(tabla);
    }
-   // Métodos
+   // Métodos getters
    public JScrollPane getPanel(){return panel;}
    public JTable getTabla(){return tabla;}
-
+   // Mètodo obtener la medicina seleccionada por el usuario
    public Medicina getMedicinaSeleccionada(){
       int fila = tabla.getSelectedRow();
       if (fila == -1) return null;
       int indice = tabla.convertRowIndexToModel(fila);
 
       return lista.get(indice);
+   }
+   // Método para cargar los datos de la tabla
+   public void cargarDatos(List<Medicina> lista){
+      this.tabla.clearSelection();
+      this.lista = lista;
+      DefaultTableModel modelo = (DefaultTableModel) this.tabla.getModel();
+      modelo.setRowCount(0);
+      for (Medicina medicina:lista){
+         Object[] fila = {
+           medicina.getId(),
+           medicina.getNombre(),
+           medicina.getPrecio(),
+           medicina.getStock(),
+           medicina.getLaboratorio(),
+           medicina.getFechaVencimiento()
+         };
+         modelo.addRow(fila);
+      }
    }
 }
 

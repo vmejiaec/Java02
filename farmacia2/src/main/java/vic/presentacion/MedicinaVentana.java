@@ -2,6 +2,7 @@ package vic.presentacion;
 
 import vic.dominio.Medicina;
 import vic.presentacion.MedicinaSalida;
+import vic.infraestructura.MedicinaRepositorio;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.BorderFactory;
@@ -11,11 +12,13 @@ import java.util.List;
 
 public class MedicinaVentana implements MedicinaSalida{
    // Atributos
+   private MedicinaRepositorio repo;
    private String titulo;
    private int ancho;
    private int alto;
    // Constructor
-   public MedicinaVentana(String titulo, int ancho, int alto){
+   public MedicinaVentana(MedicinaRepositorio repo, String titulo, int ancho, int alto){
+      this.repo = repo;
       this.titulo = titulo;
       this.ancho = ancho;
       this.alto = alto;
@@ -56,6 +59,22 @@ public class MedicinaVentana implements MedicinaSalida{
               if (medicina != null) formulario.cargarDatos(medicina);
            }
          }
+      );
+
+      // Configurar el evento click del botón guardar
+      formulario.getBotonGrabar().addActionListener(
+        e -> {
+           try {
+              Medicina medicina = formulario.leerDatos();
+              if (this.repo.grabar(medicina)) {
+                  tabla.cargarDatos(this.repo.getAll());
+              }
+              JOptionPane.showMessageDialog(ventana, "Medicina grabada con éxito.");
+           } catch(Exception ex){
+              JOptionPane.showMessageDialog(ventana, "El código la medicina ya existe.");
+           }
+
+        }
       );
 
       ventana.setVisible(true);
