@@ -18,6 +18,8 @@ public class Configuracion{
   private String ApiUrl;
   private String ApiPuerto;
   private String ApiServicio;
+  private String WebUrl;
+  private String WebPuerto;
   // Constructor
   public Configuracion (){
     try {
@@ -34,6 +36,8 @@ public class Configuracion{
       this.ApiUrl = fila.get("ApiUrl").getAsString();
       this.ApiPuerto = fila.get("ApiPuerto").getAsString();
       this.ApiServicio = fila.get("ApiServicio").getAsString();
+      this.ApiUrl = fila.get("WebUrl").getAsString();
+      this.ApiPuerto = fila.get("WebPuerto").getAsString();
     } catch(Exception e){
       String mensaje = "Error al leer el archivo de configuracion";
       throw new RuntimeException(mensaje, e);
@@ -50,5 +54,7 @@ public class Configuracion{
   public String getApiUrl() {return ApiUrl;}
   public String getApiPuerto() {return ApiPuerto;}
   public String getApiServicio() {return ApiServicio;}
+  public String getWebUrl() {return WebUrl;}
+  public String getWebPuerto() {return WebPuerto;}
 }
 

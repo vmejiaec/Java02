@@ -8,5 +8,7 @@
   "DBPassword" : "admin",
   "ApiUrl" : "127.0.0.1",
   "ApiPuerto": "8080",
-  "ApiServicio": "medicinas"
+  "ApiServicio": "medicinas",
+  "WebUrl" : "127.0.0.1",
+  "WebPuerto": "8081"
 }

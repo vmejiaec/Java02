@@ -11,37 +11,33 @@ import java.util.List;
 import vic.dominio.Configuracion;
 import vic.dominio.Medicina;
 import vic.infraestructura.MedicinaRepositorio;
-import vic.infraestructura.MedicinaRepositorioDB;
+import vic.presentacion.MedicinaApi;
 import vic.tools.MedicinaTools;
+import vic.presentacion.MedicinaWeb;
+import vic.aplicacion.MedicinaRepositorioFactory;
+import vic.aplicacion.Router;
 
 public class AppApi{
-    public static void main (String[] args) throws Exception {
+    public static void main (String[] args) {
+      try{
         Configuracion config = new Configuracion();
-        MedicinaRepositorio repo = new MedicinaRepositorioDB(config);
-        // Crear servidor 
+        MedicinaRepositorio repo = MedicinaRepositorioFactory.get(config);
+        MedicinaApi medicinaApi = new MedicinaApi(repo);
+        Router router = new Router();
+        router.registrar("GET",medicinaApi::listar);
+
+        // Crear servidor
         InetSocketAddress url = new InetSocketAddress(config.getApiUrl(),Integer.parseInt(config.getApiPuerto()) );
         HttpServer servidor = HttpServer.create(url,0);
 
-        servidor.createContext(
-            "/medicinas", peticion -> {
-                if (!peticion.getRequestMethod().equals("GET")){
-                    peticion.getResponseHeaders().set("Allow", "GET");
-                    peticion.sendResponseHeaders(405, -1);
-                    peticion.close();
-                    return;
-                }
-                // Consulta a la base de datos las medicinas
-                List<Medicina> lista = repo.getAll();
-                JsonArray listaJson = MedicinaTools.getAsJsonArray(lista);
-                // Prepara la respesta
-                byte[] respuesta = listaJson.toString().getBytes(StandardCharsets.UTF_8);
-                peticion.getResponseHeaders().set("Content-Type", "application/json; charset=UTF-8");
-                peticion.sendResponseHeaders(200, respuesta.length);
-                peticion.getResponseBody().write(respuesta);
-                peticion.close();
-            }
-        );
+        servidor.createContext("/medicinas", router);
         servidor.start();
-        System.out.println("Servidor iniciado en puerto 8080");
+        System.out.println("Servidor iniciado en puerto "+config.getApiPuerto());
+
+      } catch(Exception e) {
+          String mensaje = "Error al iniciar el servidor API";
+          throw new RuntimeException(mensaje, e);
+      }
+
     }
 }
