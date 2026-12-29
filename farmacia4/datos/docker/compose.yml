@@ -18,5 +18,13 @@ services:
       - "127.0.0.1:8080:8080"
     depends_on:
       - mysql
+  web:
+    image: eclipse-temurin:17-jdk
+    working_dir: /app
+    command: ["sleep","infinity"]
+    ports:
+      - "127.0.0.1:8081:8081"
+    depends_on:
+      - api
 volumes:
   mysql_data:

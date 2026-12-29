@@ -1,6 +1,6 @@
 {  
   "tipoEntrada" : "API",
-  "tipoSalida" : "Ventana",
+  "tipoSalida" : "WEB",
   "nombreArchivo": "datos/datosMedicinas.txt",
   "plantillaHTML" : "formatos/pantillaHTML.txt",
   "DBUrl" : "jdbc:mysql://localhost:3308/farmaciadb",
