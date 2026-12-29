@@ -36,8 +36,8 @@ public class Configuracion{
       this.ApiUrl = fila.get("ApiUrl").getAsString();
       this.ApiPuerto = fila.get("ApiPuerto").getAsString();
       this.ApiServicio = fila.get("ApiServicio").getAsString();
-      this.ApiUrl = fila.get("WebUrl").getAsString();
-      this.ApiPuerto = fila.get("WebPuerto").getAsString();
+      this.WebUrl = fila.get("WebUrl").getAsString();
+      this.WebPuerto = fila.get("WebPuerto").getAsString();
     } catch(Exception e){
       String mensaje = "Error al leer el archivo de configuracion";
       throw new RuntimeException(mensaje, e);

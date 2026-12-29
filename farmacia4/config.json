@@ -1,5 +1,5 @@
 {  
-  "tipoEntrada" : "DB",
+  "tipoEntrada" : "API",
   "tipoSalida" : "Ventana",
   "nombreArchivo": "datos/datosMedicinas.txt",
   "plantillaHTML" : "formatos/pantillaHTML.txt",

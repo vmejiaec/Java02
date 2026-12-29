@@ -11,13 +11,18 @@ import java.util.List;
 import vic.dominio.Configuracion;
 import vic.presentacion.MedicinaWeb;
 import vic.aplicacion.Router;
+import vic.aplicacion.MedicinaRepositorioFactory;
+import vic.infraestructura.MedicinaRepositorio;
 
 public class AppWeb{
     public static void main (String[] args) {
       try{
         Configuracion config = new Configuracion();
+        MedicinaRepositorio repo = MedicinaRepositorioFactory.get(config);
+        MedicinaWeb medicinaWeb = new MedicinaWeb(repo);
+
         Router router = new Router();
-        router.registrar("GET",MedicinaWeb::show);
+        router.registrar("GET",medicinaWeb::show);
 
         // Crear servidor
         InetSocketAddress url = new InetSocketAddress(config.getWebUrl(),Integer.parseInt(config.getWebPuerto()) );

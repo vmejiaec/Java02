@@ -1,12 +1,14 @@
 {  
-  "tipoEntrada" : "API",
+  "tipoEntrada" : "DB",
   "tipoSalida" : "Ventana",
   "nombreArchivo": "datos/datosMedicinas.txt",
   "plantillaHTML" : "formatos/pantillaHTML.txt",
-  "DBUrl" : "jdbc:mysql://mysql:3306/farmaciadb",
+  "DBUrl" : "jdbc:mysql://localhost:3308/farmaciadb",
   "DBUser" : "admin",
   "DBPassword" : "admin",
-  "ApiUrl" : "0.0.0.0",
+  "ApiUrl" : "127.0.0.1",
   "ApiPuerto": "8080",
-  "ApiServicio": "medicinas"
+  "ApiServicio": "medicinas",
+  "WebUrl" : "127.0.0.1",
+  "WebPuerto": "8081"
 }
